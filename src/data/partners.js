@@ -1,7 +1,7 @@
 // 거래처 로고 — 회사소개서(2026 final) 기준 30개사, 매출 규모순
 // 파일: public/img/partners/, 추가⁠·삭제⁠·순서 변경은 이 파일에서
-// 고객사 사용 동의 전까지 로고 비공개(2026-12-03 결정). 동의를 받으면 true로 변경
-export const SHOW_PARTNER_LOGOS = false
+// 고객사 로고 공개 여부(2026-12-03 대표 지시로 다시 공개). false로 바꾸면 메인·주요현황 로고 영역이 숨겨짐
+export const SHOW_PARTNER_LOGOS = true
 
 export const partners = [
   { name: '이마트', logo: 'img/partners/emart.png' },
