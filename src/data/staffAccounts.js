@@ -8,9 +8,9 @@
  * 비밀번호는 원문이 아닌 해시(아이디 결합 SHA-256)로만 저장됩니다.
  */
 export const DEFAULT_STAFF = [
-  // 초기 비밀번호: samwon@3001 (관리자 모드에서 반드시 변경 권장)
+  // 초기 비밀번호는 담당자에게 별도 전달 (관리자 모드에서 반드시 변경)
   { id: 'admin', name: '관리자', role: 'admin', passwordHash: '7b0110d081cb6b7bcff7c2b48b59b77fb06fed60add4537821351e64e7bc3bb4' },
-  // 예시 계정 — 실제 직원 계정 발급 후 관리자 모드에서 삭제하십시오. (초기 비밀번호 samwon1! / samwon2!)
+  // 예시 계정 — 실제 직원 계정 발급 후 관리자 모드에서 삭제하십시오.
   { id: 'staff01', name: '직원1 (예시)', role: 'staff', passwordHash: '1efc6dab4615db2338a0a6a53d96ae6eac464452450072cb4680272fdd20960c' },
   { id: 'staff02', name: '직원2 (예시)', role: 'staff', passwordHash: '1c65c343ae2c084749d25d4bc768a724afa722b6e828873449c00793cb52fdd8' },
 ]
