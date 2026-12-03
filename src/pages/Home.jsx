@@ -19,11 +19,10 @@ function Hero({ hero, facts = [] }) {
   const imgs = (hero.images || []).filter(Boolean)
   const [i, setI] = useState(0)
   const [videoOk, setVideoOk] = useState(!!hero.video)
-  // 동작 줄이기 설정이거나 휴대폰 폭이면 영상 대신 사진(데이터 절약·접근성)
-  const [reduce] = useState(() => mq('(prefers-reduced-motion: reduce)'))
+  // 휴대폰 폭이면 영상 대신 사진(데이터 절약). PC의 '동작 줄이기'(Windows 애니메이션 효과 끔) 설정과 관계없이 영상 재생 — 정지는 화면의 정지 버튼으로
   const [small] = useState(() => mq('(max-width: 767px)'))
-  const [paused, setPaused] = useState(reduce)
-  const useVideo = videoOk && !!hero.video && !small && !reduce
+  const [paused, setPaused] = useState(false)
+  const useVideo = videoOk && !!hero.video && !small
   const vref = useRef(null)
   useEffect(() => { if (useVideo || paused || imgs.length < 2) return; const t = setInterval(() => setI(v => (v + 1) % imgs.length), 8000); return () => clearInterval(t) }, [imgs.length, useVideo, paused])
   useEffect(() => { const v = vref.current; if (!v) return; if (paused) v.pause(); else v.play().catch(() => {}) }, [paused])

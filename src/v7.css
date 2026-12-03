@@ -478,10 +478,7 @@ a.ct__kakao:hover b { text-decoration: underline; text-underline-offset: 3px; }/
 .motion-btn--hero { position: absolute; z-index: 3; right: max(var(--gutter), calc((100vw - var(--w)) / 2 + var(--gutter))); bottom: 52px; background: var(--portal); border-color: rgba(255,255,255,.55); color: var(--white); }
 .motion-btn--hero:hover { border-color: var(--white); color: var(--white); background: var(--portal-hover); }
 @media (max-width: 767px) { .motion-btn--hero { bottom: auto; top: calc(var(--header-h) + 14px); right: var(--gutter); } .clients__ctl { margin-top: -12px; }}
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track { animation: none !important; }
-  .clients .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .clients__ctl { display: none; }}/* 대비 보강 */
+/* 고객사 로고 흐름: '동작 줄이기' 설정과 관계없이 움직임(정지 버튼 제공) *//* 대비 보강 */
 
 .ft__admin { color: rgba(255,255,255,.66); }
 .ft__bottom { color: rgba(255,255,255,.62); }
