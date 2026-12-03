@@ -2,7 +2,7 @@ import PageHead from '../../components/PageHead'
 import { SectionHead } from '../../components/Section'
 import { useContent } from '../../context/ContentContext'
 import { asset } from '../../utils/storage'
-import { partners } from '../../data/partners'
+import { partners, SHOW_PARTNER_LOGOS } from '../../data/partners'
 import { COMPANY_NAV } from './companyNav'
 import VehicleGuide from '../../components/VehicleGuide'
 
@@ -10,7 +10,7 @@ export default function Status() {
   const { content: c } = useContent(); const f = c.fleet
   return (
     <>
-      <PageHead label="STATUS" title="주요현황" desc="1,000대 이상의 운송 네트워크와 30개 이상의 장기 파트너사가 만드는 물류 인프라를 소개합니다" logo crumb={['회사소개', '주요현황']} subnav={COMPANY_NAV} />
+      <PageHead label="STATUS" title="주요현황" desc="전국 운송 네트워크와 30개 이상의 장기 파트너사가 만드는 물류 인프라를 소개합니다" logo crumb={['회사소개', '주요현황']} subnav={COMPANY_NAV} />
 
       <section className="section">
         <div className="wrap">
@@ -33,7 +33,7 @@ export default function Status() {
         </div>
       </section>
 
-      <section className="section section--soft">
+      {SHOW_PARTNER_LOGOS && <section className="section section--soft">
         <div className="wrap">
           <SectionHead eyebrow="Partners" title="주요 거래처 및 파트너" lead="대한민국을 대표하는 유통⁠·제조⁠·제약⁠·식품 기업들이 삼원종합물류의 물류 역량을 신뢰하고 있습니다." />
           <div className="partner-grid">
@@ -41,7 +41,7 @@ export default function Status() {
           </div>
           <p className="clients__note">{c.partnersSection.note}</p>
         </div>
-      </section>
+      </section>}
     </>
   )
 }

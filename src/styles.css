@@ -231,7 +231,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 .page-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .page-head::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,20,45,.6), rgba(10,20,45,.55)); }
 .page-head__crumb { font-size: 16px; letter-spacing: .08em; color: rgba(255,255,255,.96); display: flex; justify-content: center; gap: 8px; align-items: center; margin-bottom: 18px; }
-.page-head h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; }
+.page-head h1,.page-head .page-head__title { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; }
 .page-head p { margin-top: 18px; color: rgba(255,255,255,.96); max-width: 38em; margin-left: auto; margin-right: auto; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
 
 @media (min-width: 768px) { .page-head { padding: calc(var(--header-h) + 130px) 0 130px; }}
@@ -873,7 +873,7 @@ h1,h2,h3,h4,.h-section,.h-sub,.hero__sub,.page-head p,.section-head .lead,.card 
 .page-head::after { background: linear-gradient(90deg, rgba(6,18,42,.78) 0%, rgba(6,18,42,.45) 55%, rgba(6,18,42,.2) 100%), linear-gradient(0deg, rgba(6,18,42,.45), transparent 50%); }
 .page-head__in { width: 100%; }
 
-.page-head h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; }
+.page-head h1,.page-head .page-head__title { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; }
 .page-head p { margin: 16px 0 0; max-width: 36em; font-size: clamp(1.08rem, 1.35vw, 1.28rem); color: rgba(255,255,255,.92); }
 .page-head__crumb { justify-content: flex-start; margin: 34px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.25); font-size: 14.5px; gap: 0; color: rgba(255,255,255,.8); max-width: 520px; }
 .page-head__crumb a, .page-head__crumb span { display: inline-flex; align-items: center; }
@@ -1692,3 +1692,8 @@ body[data-portal] .mobile-bar { display: none; }
  /* 인증 배지 — 모바일 한 줄 가로 스크롤 */
 
 @media (max-width: 767px) { .certs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 18px; padding: 4px var(--gutter) 12px; margin: 0 calc(-1 * var(--gutter)); scroll-snap-type: x mandatory; scrollbar-width: none; } .certs > * { flex: 0 0 172px; scroll-snap-align: center; } .cert p, .cert span, .cert small { white-space: nowrap; font-size: 13.5px; } .certs::-webkit-scrollbar { display: none; }}
+
+/* 2026-12-03 관리자 로그인 — 휴대폰 화면 가로 넘침 수정 */
+.admin__login { box-sizing: border-box; width: calc(100% - 32px); max-width: 420px; }
+.admin__login input, .admin__login .btn { min-width: 0; width: 100%; box-sizing: border-box; }
+@media (max-width: 480px) { .admin__login { padding: 24px; margin: 48px auto; }}

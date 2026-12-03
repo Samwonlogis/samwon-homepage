@@ -193,7 +193,7 @@ export function NoticePost() {
   const prev = all[idx + 1]; const next = all[idx - 1]
   return (
     <>
-      <PageHead {...HEAD} crumb={['고객센터', '공지사항']} subnav={SUPPORT_NAV} docTitle={n.title} />
+      <PageHead {...HEAD} titleAs="p" crumb={['고객센터', '공지사항']} subnav={SUPPORT_NAV} docTitle={n.title} />
       <section className="section">
         <div className="wrap nb">
           <article className="nb-post" data-reveal="">

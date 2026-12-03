@@ -4,7 +4,7 @@ import { useContent } from '../context/ContentContext'
 import { asset } from '../utils/storage'
 import KoreaMap from '../components/KoreaMap'
 import { SectionHead } from '../components/Section'
-import { partners } from '../data/partners'
+import { partners, SHOW_PARTNER_LOGOS } from '../data/partners'
 import { ArrowRight, Pause, Play } from '../components/Icons'
 
 const mq = (q) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches
@@ -177,8 +177,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. 거래처 */}
-      <section className={`section section--soft clients${logoPaused ? ' is-paused' : ''}`}>
+      {/* 5. 거래처 — 고객사 동의 전 비공개 */}
+      {SHOW_PARTNER_LOGOS && <section className={`section section--soft clients${logoPaused ? ' is-paused' : ''}`}>
         <div className="wrap"><SectionHead title={c.partnersSection.title} lead={c.partnersSection.lead} /></div>
         <div className="wrap clients__ctl">
           <button type="button" className="motion-btn" aria-pressed={logoPaused} onClick={() => setLogoPaused(p => !p)}>
@@ -188,7 +188,7 @@ export default function Home() {
         <div className="marquee"><div className="marquee__track">{loop.map((p, i) => <div className="logo-tile" key={i} aria-hidden={i >= partners.length || undefined}><img src={asset(p.logo)} alt={i >= partners.length ? '' : p.name} loading="lazy" decoding="async" /></div>)}</div></div>
         <div className="marquee marquee--rev" aria-hidden="true"><div className="marquee__track">{[...loop].reverse().map((p, i) => <div className="logo-tile" key={i}><img src={asset(p.logo)} alt="" loading="lazy" decoding="async" /></div>)}</div></div>
         <div className="wrap"><p className="clients__note">{c.partnersSection.note}</p></div>
-      </section>
+      </section>}
 
       {/* 6. 새 소식 + 상담 안내 */}
       <section className="section" id="news">

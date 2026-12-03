@@ -5,7 +5,8 @@ import { asset } from '../utils/storage'
 // logo: 회사소개 계열 SAMWON 로고 배너 — logo="zoom"(회사소개: 클로즈업→줌아웃) / 그 외 true(최종 배치 상태로 고정, 광택만)
 // slides: [{ src, tag, cap }] — 여러 현장 사진이 교차 전환되는 배너(사업영역 전체소개)
 // 일반 이미지: 원본 비율 그대로 우측 배치(인물·차량이 잘리지 않음)
-export default function PageHead({ label, title, desc, crumb = [], subnav, docTitle, image, logo, slides }) {
+export default function PageHead({ label, title, desc, crumb = [], subnav, docTitle, image, logo, slides, titleAs = 'h1' }) {
+  const TitleTag = titleAs
   useEffect(() => { document.title = `${docTitle || title} | 삼원종합물류㈜`; return () => { document.title = '삼원종합물류㈜ | 공급망의 시작부터 끝까지' } }, [title, docTitle])
   const [cur, setCur] = useState(0)
   const n = slides?.length || 0
@@ -24,7 +25,7 @@ export default function PageHead({ label, title, desc, crumb = [], subnav, docTi
           <img key={s.src} className={`page-head__img ph-slide${i === cur ? ' is-on' : ''}`} src={asset(s.src)} alt={s.cap || ''} loading={i < 2 ? 'eager' : 'lazy'} />
         ))}
         <div className="wrap page-head__in">
-          <h1>{title}</h1>
+          <TitleTag className="page-head__title">{title}</TitleTag>
           {desc && <p>{String(desc).replace(/\n/g, ' ')}</p>}
           <div className="page-head__crumb"><Link to="/">HOME</Link>{crumb.map((c, i) => <span key={i}>{c}</span>)}</div>
         </div>
