@@ -40,6 +40,7 @@ export const defaultContent = {
     primaryCta: '물류 상담 신청',
     secondaryCta: '사업영역 보기',
     video: 'video/hero.mp4',
+    videoMobile: 'video/hero_m.mp4',
     poster: 'video/poster.jpg',
     images: ['img/hero_1.jpg', 'img/hero_2.jpg', 'img/hero_3.jpg'],
   },

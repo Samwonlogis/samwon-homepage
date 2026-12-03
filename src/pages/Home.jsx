@@ -19,10 +19,11 @@ function Hero({ hero, facts = [] }) {
   const imgs = (hero.images || []).filter(Boolean)
   const [i, setI] = useState(0)
   const [videoOk, setVideoOk] = useState(!!hero.video)
-  // 휴대폰 폭이면 영상 대신 사진(데이터 절약). PC의 '동작 줄이기'(Windows 애니메이션 효과 끔) 설정과 관계없이 영상 재생 — 정지는 화면의 정지 버튼으로
+  // PC·휴대폰 모두 영상 재생. 휴대폰 폭에서는 데이터 절약용 경량 영상(videoMobile) 사용. '동작 줄이기' 설정과 관계없이 재생 — 정지는 화면의 정지 버튼으로
   const [small] = useState(() => mq('(max-width: 767px)'))
   const [paused, setPaused] = useState(false)
-  const useVideo = videoOk && !!hero.video && !small
+  const useVideo = videoOk && !!hero.video
+  const videoSrc = small && hero.videoMobile ? hero.videoMobile : hero.video
   const vref = useRef(null)
   useEffect(() => { if (useVideo || paused || imgs.length < 2) return; const t = setInterval(() => setI(v => (v + 1) % imgs.length), 8000); return () => clearInterval(t) }, [imgs.length, useVideo, paused])
   useEffect(() => { const v = vref.current; if (!v) return; if (paused) v.pause(); else v.play().catch(() => {}) }, [paused])
@@ -39,7 +40,7 @@ function Hero({ hero, facts = [] }) {
       <div className="hero__media">
         {useVideo
           ? <video ref={vref} autoPlay={!paused} muted loop playsInline poster={asset(hero.poster || imgs[0])} onError={() => setVideoOk(false)}>
-              <source src={asset(hero.video)} type="video/mp4" />
+              <source src={asset(videoSrc)} type="video/mp4" />
             </video>
           : imgs.map((src, k) => <img key={k} src={asset(src)} alt="" className={k === i ? 'is-active' : ''} loading={k === 0 ? 'eager' : 'lazy'} />)}
       </div>
