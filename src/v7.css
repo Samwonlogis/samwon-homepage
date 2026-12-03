@@ -154,7 +154,7 @@ b, strong { font-weight: 700; }
 @media (max-width: 699px) { .vband { padding: 84px 0; }}/* ═══════════ 메인 (v7) ═══════════ *//* 히어로: 국문 헤드라인 + 버튼 2개 + 하단 지표 띠 */
 
 .hero.hero--v7 { height: auto; min-height: max(80svh, 620px); max-height: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; text-align: left; background: var(--deep); }
-.hero--v7 .hero__media::after { background: linear-gradient(90deg, rgba(8,26,56,.84) 0%, rgba(8,26,56,.5) 50%, rgba(8,26,56,.14) 100%), linear-gradient(0deg, rgba(8,26,56,.82) 0%, rgba(8,26,56,0) 44%); }
+.hero--v7 .hero__media::after { background: linear-gradient(90deg, rgba(8,26,56,.88) 0%, rgba(8,26,56,.62) 50%, rgba(8,26,56,.2) 100%), linear-gradient(0deg, rgba(8,26,56,.88) 0%, rgba(8,26,56,.35) 40%, rgba(8,26,56,0) 62%); }
 .hero__body { position: relative; margin-top: auto; padding-top: calc(var(--header-h) + 64px); padding-bottom: 52px; }
 .hero--v7 .hero__kicker { margin-bottom: 18px; color: rgba(255,255,255,.78); }
 .hero--v7 .hero__title { font-size: clamp(2.05rem, 4.5vw, 3.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.24; text-shadow: none; }

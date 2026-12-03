@@ -12,7 +12,7 @@ const FLEET_SCENES = [
   { src: 'img/biz_corporate.jpg', tag: '윙바디', cap: '물류센터 파렛트 상차' },
   { src: 'img/fleet/cargo.jpg', tag: '카고', cap: '제조 공장 원자재 상차' },
   { src: 'img/fleet/reefer.jpg', tag: '냉장 · 냉동 탑차', cap: '새벽 점포 신선식품 하차' },
-  { src: 'img/biz_distribution.jpg', tag: '배송 밴', cap: '고객사 문 앞 납품' },
+  { src: 'img/biz_distribution.jpg', tag: '물류센터 도크', cap: '점포·센터 납품 상하차' },
   { src: 'img/fleet/1t.jpg', tag: '1톤 탑차', cap: '도심 골목 배송' },
   { src: 'img/biz_brokerage.jpg', tag: '퀵 · 소형 화물', cap: '실시간 배차 긴급 운송' },
   { src: 'img/hero_1.jpg', tag: '대형 트랙터', cap: '전국 간선 장거리 운송' },

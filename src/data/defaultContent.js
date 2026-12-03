@@ -501,7 +501,7 @@ export const defaultContent = {
       { icon: 'target', title: '실행력 (Execution)', desc: '현장에서 문제를 발견하면 즉시 판단하고 행동으로 옮깁니다. 완벽한 계획보다 빠른 실행과 개선의 반복을 중시합니다.', tone: 'blue' },
       { icon: 'handshake', title: '신뢰 구축 (Trust)', desc: '고객사⁠·차주⁠·동료와의 약속을 반드시 지킵니다. 투명한 소통으로 장기적 파트너십의 기반을 만드는 인재를 존중합니다.', tone: 'green' },
       { icon: 'spark', title: '전문성 (Expertise)', desc: '물류 운영⁠·WMS/TMS 시스템⁠·데이터 분석 등 맡은 영역에서 업계 최고 수준의 역량을 갖추고 SLA를 책임지는 전문가를 지향합니다.', tone: 'amber' },
-      { icon: 'globe', title: '협업 (Teamwork)', desc: '6개 계열사와 40개 이상의 거래처가 하나의 공급망으로 연결됩니다. 열린 소통과 상호 존중으로 그룹 전체의 시너지를 창출합니다.', tone: 'purple' },
+      { icon: 'globe', title: '협업 (Teamwork)', desc: '6개 계열사와 30개 이상의 거래처가 하나의 공급망으로 연결됩니다. 열린 소통과 상호 존중으로 그룹 전체가 함께 성과를 만듭니다.', tone: 'purple' },
     ],
     process: [
       { step: '01', title: '입사지원', desc: '사람인/잡코리아 또는 이메일 접수' },
@@ -536,7 +536,7 @@ export const defaultContent = {
       { title: '실행력 (Execution)', desc: '현장에서 문제를 발견하면 즉시 판단하고 행동으로 옮깁니다. 완벽한 계획보다 빠른 실행과 개선의 반복을 중시합니다.' },
       { title: '신뢰 구축 (Trust)', desc: '고객사⁠·차주⁠·동료와의 약속을 반드시 지킵니다. 투명한 소통으로 장기적 파트너십의 기반을 만드는 인재를 존중합니다.' },
       { title: '전문성 (Expertise)', desc: '물류 운영⁠·WMS/TMS 시스템⁠·데이터 분석 등 맡은 영역에서 업계 최고 수준의 역량을 갖추고 SLA를 책임지는 전문가를 찾습니다.' },
-      { title: '협업 (Teamwork)', desc: '6개 계열사와 30개 이상의 거래처가 하나의 공급망으로 연결됩니다. 열린 소통과 상호 존중으로 그룹 전체의 시너지를 만듭니다.' },
+      { title: '협업 (Teamwork)', desc: '6개 계열사와 30개 이상의 거래처가 하나의 공급망으로 연결됩니다. 열린 소통과 상호 존중으로 그룹 전체가 함께 성과를 만듭니다.' },
     ],
     process: [
       { step: '01', title: '입사지원', desc: '사람인/잡코리아 또는 이메일 접수' },
