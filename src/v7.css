@@ -500,3 +500,4 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .header__logo-name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; color: inherit; white-space: nowrap; }
 .ft__brand { display: inline-flex; align-items: center; gap: 10px; }
 .ft__brand b { color: #fff; font-size: 16px; letter-spacing: -.02em; }
+.header.is-home:not(.is-scrolled):not(.is-mega) .header__logo-name { color: #fff; }
