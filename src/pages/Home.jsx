@@ -19,7 +19,7 @@ function Hero({ hero, facts = [] }) {
   const imgs = (hero.images || []).filter(Boolean)
   const [i, setI] = useState(0)
   const [videoOk, setVideoOk] = useState(!!hero.video)
-  // PC·휴대폰 모두 영상 재생. 휴대폰 폭에서는 데이터 절약용 경량 영상(videoMobile) 사용. '동작 줄이기' 설정과 관계없이 재생 — 정지는 화면의 정지 버튼으로
+  // PC·휴대폰 모두 영상 재생. 휴대폰 폭에서는 데이터 절약용 경량 영상(videoMobile) 사용. '동작 줄이기' 설정과 관계없이 재생
   const [small] = useState(() => mq('(max-width: 767px)'))
   const [paused, setPaused] = useState(false)
   const useVideo = videoOk && !!hero.video
@@ -27,7 +27,6 @@ function Hero({ hero, facts = [] }) {
   const vref = useRef(null)
   useEffect(() => { if (useVideo || paused || imgs.length < 2) return; const t = setInterval(() => setI(v => (v + 1) % imgs.length), 8000); return () => clearInterval(t) }, [imgs.length, useVideo, paused])
   useEffect(() => { const v = vref.current; if (!v) return; if (paused) v.pause(); else v.play().catch(() => {}) }, [paused])
-  const canToggle = useVideo || imgs.length > 1
   useEffect(() => {
     const v = vref.current; if (!v || paused) return
     if (navigator.connection && navigator.connection.saveData) { setVideoOk(false); return }
@@ -53,11 +52,6 @@ function Hero({ hero, facts = [] }) {
           <Link className="btn btn--ghost-white" to="/business">{hero.secondaryCta || '사업영역 보기'}</Link>
         </div>
       </div>
-      {canToggle && (
-        <button type="button" className="motion-btn motion-btn--hero" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
-          {paused ? <Play /> : <Pause />}<span>{paused ? (useVideo ? '영상 재생' : '사진 넘김 재생') : (useVideo ? '영상 멈춤' : '사진 넘김 멈춤')}</span>
-        </button>
-      )}
       {facts.length > 0 && (
         <div className="hero__facts">
           <div className="wrap">
