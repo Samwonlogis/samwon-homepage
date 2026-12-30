@@ -203,7 +203,7 @@ function StaffPanel({ list = [], onChange }) {
 // ─── 관리자 화면 ───
 export default function Admin() {
   const { content, updateContent, resetLocal, hasLocal } = useContent()
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem(adminConfig.sessionKey) === '1')
+  const [authed, setAuthed] = useState(true) // Cloudflare Access 인증을 통과한 경우에만 /admin에 도달
   const [pw, setPw] = useState(''); const [err, setErr] = useState('')
   const [draft, setDraft] = useState(content)
   const [dirty, setDirty] = useState(false)
@@ -216,8 +216,8 @@ export default function Admin() {
   useEffect(() => { if (!dirty) setDraft(content) }, [content, dirty])
   const say = (m) => { setToast(m); setTimeout(() => setToast(''), 2200) }
 
-  const login = async (e) => { e.preventDefault(); if (await sha256(pw) === adminConfig.passwordHash) { sessionStorage.setItem(adminConfig.sessionKey, '1'); setAuthed(true) } else setErr('비밀번호가 올바르지 않습니다.') }
-  const logout = () => { sessionStorage.removeItem(adminConfig.sessionKey); setAuthed(false) }
+  const login = async (e) => { e.preventDefault(); setAuthed(true) }
+  const logout = () => { sessionStorage.removeItem(adminConfig.sessionKey); window.location.href = '/cdn-cgi/access/logout' }
   const change = (path, val) => { setDraft(d => setPath(d, path, val)); setDirty(true) }
   const save = () => { updateContent(draft); setDirty(false); say('이 브라우저에 저장되었습니다') }
   const exportJson = () => { downloadJson(publishable(dirty ? draft : content), 'content.json'); say('content.json 다운로드') }
@@ -287,7 +287,7 @@ export default function Admin() {
             <summary>고급 설정</summary>
             <div className="ed">
               <div className="notice">
-                <b>비밀번호 변경</b> — 새 비밀번호를 입력하면 해시값이 생성됩니다. 이 값을 <b>src/data/adminConfig.js</b>의 passwordHash에 붙여넣고 GitHub에 커밋하십시오.
+                <b>관리자 인증</b> — /admin은 Cloudflare Access(admin@3won.kr 이메일 인증)로 보호됩니다. 별도 관리자 비밀번호는 없습니다.
               </div>
               <label className="ed__field"><span>새 비밀번호</span><input type="text" value={hashIn} onChange={e => setHashIn(e.target.value)} placeholder="새 비밀번호 입력" /></label>
               {hashOut && <label className="ed__field"><span>해시값 (복사)</span><input type="text" readOnly value={hashOut} onFocus={e => e.target.select()} /></label>}
