@@ -28,7 +28,7 @@ export default function Header() {
       <header className={`header ${scrolled ? 'is-scrolled' : ''} ${mega ? 'is-mega' : ''} ${transparent ? 'is-home' : ''}`} onMouseLeave={() => setMega(false)}>
         <div className="mega-bg" aria-hidden="true" />
         <div className="wrap header__in">
-          <Link to="/" className="header__logo" aria-label="삼원종합물류 홈"><img src={asset('samwon_logo.svg')} alt="SAMWON 삼원종합물류" /></Link>
+          <Link to="/" className="header__logo" aria-label="삼원종합물류 홈"><img src={asset('samwon_logo.svg')} alt="SAMWON" /><span className="header__logo-name">삼원종합물류</span></Link>
           <nav className="nav" aria-label="주 메뉴" onMouseEnter={() => setMega(true)}>
             {NAV.map(g => (
               <div className="nav__item" key={g.label}>
@@ -68,7 +68,8 @@ export default function Header() {
           ))}
           <div className="drawer__foot">
             <Link className="btn btn--dark" to="/contact">물류 상담 신청</Link>
-            <a className="btn btn--ghost" href={`tel:${co.phone}`}><Phone /> {co.phone}</a>
+            <a className="btn btn--ghost" href="tel:1600-3173"><Phone /> 차주 1600-3173</a>
+            <a className="btn btn--ghost" href={`tel:${co.phone}`}><Phone /> 화주·일반 {co.phone}</a>
           </div>
         </div>
       </div>

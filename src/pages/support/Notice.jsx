@@ -153,9 +153,9 @@ export function Notice() {
         <div className="wrap nb">
           <div className="nb-bar" data-reveal="">
             <div className="nb-cats" role="tablist">{CATS.map(k => <button key={k} type="button" role="tab" aria-selected={k === cat} className={k === cat ? 'is-on' : ''} onClick={() => setSp({ c: k })}>{k}<small>{k === '전체' ? all.length : all.filter(n => n.category === k).length}</small></button>)}</div>
-            <form className="nb-search" onSubmit={e => { e.preventDefault(); setSp({ c: cat, q: kw }) }}><input value={kw} onChange={e => setKw(e.target.value)} placeholder="제목 · 내용 검색" aria-label="검색어" /><button type="submit">검색</button></form>
+            <form className="nb-search" onSubmit={e => { e.preventDefault(); setSp({ c: cat, q: kw }) }}><input value={kw} onChange={e => setKw(e.target.value)} placeholder="제목·내용 검색" aria-label="검색어" /><button type="submit">검색</button></form>
           </div>
-          <div className="nb-meta"><span>전체 <b>{list.length}</b>건 · {page}/{pages} 페이지</span>{bar({ onAdd: openNew })}</div>
+          <div className="nb-meta"><span>전체 <b>{list.length}</b>건·{page}/{pages} 페이지</span>{bar({ onAdd: openNew })}</div>
           <ol className="nb-list" data-reveal="">
             <li className="nb-list__head"><span>번호</span><span>분류</span><span>제목</span><span>등록일</span>{staff && <span>관리</span>}</li>
             {cur.length === 0 && <li className="nb-empty">등록된 글이 없습니다.</li>}
@@ -200,7 +200,7 @@ export function NoticePost() {
             <header>
               <div className="nb-post__top"><span className={`nb-cat ${catClass(n.category)}`}>{n.category}</span>{staff && <span className="nb-tools"><button type="button" className="ed__mini" onClick={() => openEdit(n)}>수정</button><button type="button" className="ed__mini ed__mini--danger" onClick={() => { if (remove(n.id)) nav('/support/notice') }}>삭제</button></span>}</div>
               <h1>{n.title}</h1>
-              <p>{fmt(n.date)} · 삼원종합물류㈜</p>
+              <p>{fmt(n.date)}·삼원종합물류㈜</p>
             </header>
             <div className="nb-post__body">{String(n.body || '').split('\n').map((l, i) => <p key={i}>{l || ' '}</p>)}</div>
             {(n.attachments?.length > 0 || n.link) && (

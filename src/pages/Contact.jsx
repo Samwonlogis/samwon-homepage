@@ -11,10 +11,10 @@ export default function Contact() {
   const { content: c } = useContent(); const cp = c.contactPage; const co = c.company
   const [open, setOpen] = useState(null)
   const rows = [
-    { Ic: Phone, k: '대표 전화', v: co.phone, href: `tel:${co.phone}`, d: '물류 상담 · 배차 · 정산 · 일반 문의', main: true },
-    { Ic: Spark, k: '에스원퀵 접수', v: co.quickPhone, href: `tel:${co.quickPhone}`, d: '퀵 · 소형 화물 당일 접수' },
-    { Ic: Mail, k: '이메일', v: co.email, href: `mailto:${co.email}`, d: '견적 요청 · 서류 접수' },
-    { Ic: Fax, k: '팩스', v: co.fax, d: '계약서 · 거래명세서 송부' },
+    { Ic: Phone, k: '차주 문의', v: '1600-3173', href: 'tel:1600-3173', d: '차주 모집·운송료 조회·에스원퀵 접수', main: true },
+    { Ic: Spark, k: '화주·일반 문의', v: co.phone, href: `tel:${co.phone}`, d: '물류 상담·견적·일반 문의' },
+    { Ic: Mail, k: '이메일', v: co.email, href: `mailto:${co.email}`, d: '견적 요청·서류 접수' },
+    { Ic: Fax, k: '팩스', v: co.fax, d: '계약서·거래명세서 송부' },
     { Ic: Pin, k: '본사', v: co.address, d: '오시는 길', to: '/company/offices#location' },
   ]
   return (
@@ -24,12 +24,12 @@ export default function Contact() {
       <section className="section ct">
         <div className="wrap ct__grid">
           <div className="ct__intro" data-reveal="">
-            <h2 className="pre">{'무엇이든\n문의해 주십시오'}</h2>
+            <h2 className="pre">{'무엇이든\n문의해 주세요'}</h2>
             <p>전담 담당자가 직접 답변드립니다. 긴급 배차·운행 문의는 대표 전화로 연결됩니다.</p>
             <dl className="ct__hours">
               <div><dt>평일</dt><dd>09:00 – 18:00</dd></div>
               <div><dt>점심</dt><dd>12:30 – 13:30</dd></div>
-              <div><dt>휴무</dt><dd>토 · 일 · 공휴일</dd></div>
+              <div><dt>휴무</dt><dd>토·일·공휴일</dd></div>
             </dl>
             {co.kakaoChannel && <a className="ct__kakao" href={co.kakaoChannel} target="_blank" rel="noopener noreferrer"><span>talk</span><div><b>카카오톡 채널 문의</b><p>삼원종합물류(주) 카카오톡 채널에서 상담하실 수 있습니다.</p></div></a>}
           </div>

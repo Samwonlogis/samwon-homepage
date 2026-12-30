@@ -57,7 +57,7 @@ export default function DriverJobs() {
     else save([{ ...form, id: Date.now().toString() }, ...postings])
     setModal(false)
   }
-  const list = (postings || []).filter(p => filter === '전체' || p.type === filter)
+  const list = (postings || []).filter(p => !p.sample && (filter === '전체' || p.type === filter))
   const F = ({ k, label, ph, req, full }) => (
     <label className={full ? 'full' : ''}>{label}{req && ' *'}<input required={req} value={form[k]} onChange={e => setForm({ ...form, [k]: e.target.value })} placeholder={ph} /></label>
   )
@@ -70,12 +70,10 @@ export default function DriverJobs() {
           <div className="jobs__head" data-reveal="">
             <div>
               <h2 className="h-section" style={{ marginTop: 0 }}>차주 파트너 모집 공고</h2>
-              <p className="lead" style={{ marginTop: 10 }}>고정 노선⁠·안정 물량⁠·투명 정산 기반의 차주 파트너십 기회를 확인하십시오.</p>
+              <p className="lead" style={{ marginTop: 10 }}>고정 노선⁠·안정 물량⁠·투명 정산 기반의 차주 파트너십 기회를 확인해 보세요.</p>
             </div>
             <div className="jobs__tools">
-              {staff
-                ? <div className="staff-chip"><b>{staff.name}</b>{staff.role === 'admin' && <span className="chip">관리자</span>}<button type="button" onClick={logout}>로그아웃</button></div>
-                : <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setLoginOpen(true); setLoginErr('') }}>직원 로그인</button>}
+              {staff && <div className="staff-chip"><b>{staff.name}</b>{staff.role === 'admin' && <span className="chip">관리자</span>}<button type="button" onClick={logout}>로그아웃</button></div>}
               {staff && <button type="button" className="btn btn--primary btn--sm" onClick={openAdd}>+ 새 공고 등록</button>}
             </div>
           </div>
@@ -84,8 +82,8 @@ export default function DriverJobs() {
             {['전체', '일자리', '차량분양'].map(t => <button type="button" key={t} className={filter === t ? 'is-on' : ''} onClick={() => setFilter(t)}>{t}</button>)}
           </div>
 
-          {postings && postings.some(p => p.sample) && (
-            <p className="jobs__sample-note">아래 공고는 게시 형식을 보여 드리는 <b>예시</b>입니다. 실제 모집 조건은 배차 담당(02-598-3001)으로 문의해 주시기 바랍니다.</p>
+          {postings && !postings.some(p => !p.sample) && (
+            <p className="jobs__sample-note">현재 게시 중인 모집 공고가 없습니다. 모집 중인 노선과 조건은 <b>차주 문의 <a href="tel:1600-3173">1600-3173</a></b>으로 확인해 주세요.</p>
           )}
           <div className="jobs">
             {postings === null ? null : list.length === 0

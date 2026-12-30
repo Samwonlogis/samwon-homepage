@@ -9,7 +9,7 @@ export const NAV = [
   { label: '사업영역', to: '/business', children: [
     { label: '기업물류', to: '/business/corporate' },
     { label: '유통물류', to: '/business/distribution' },
-    { label: '주선 · 에스원퀵', to: '/business/brokerage' },
+    { label: '주선·에스원퀵', to: '/business/brokerage' },
     { label: '창고운영', to: '/business/warehouse' },
     { label: '물류컨설팅', to: '/business/consulting' },
   ]},

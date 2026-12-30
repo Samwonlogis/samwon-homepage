@@ -12,7 +12,7 @@ export default function Footer() {
       <footer className="footer ft">
         <div className="wrap">
           <div className="ft__top">
-            <img loading="lazy" decoding="async" className="ft__logo" src={asset('samwon_logo.svg')} alt="SAMWON" />
+            <span className="ft__brand"><img loading="lazy" decoding="async" className="ft__logo" src={asset('samwon_logo.svg')} alt="SAMWON" /><b>삼원종합물류</b></span>
             <nav className="ft__nav" aria-label="푸터 바로가기">
               <Link to="/company/offices#location">오시는 길</Link>
               <Link to="/company/status">주요현황</Link>
@@ -23,7 +23,8 @@ export default function Footer() {
           <div className="ft__body">
             <dl className="ft__info">
               <div><dt>본사</dt><dd>{c.address}</dd></div>
-              <div><dt>TEL</dt><dd><a href={`tel:${c.phone}`}>{c.phone}</a></dd><dt>FAX</dt><dd>{c.fax}</dd></div>
+              <div><dt>차주 문의</dt><dd><a href="tel:1600-3173">1600-3173</a></dd><dt>화주·일반</dt><dd><a href={`tel:${c.phone}`}>{c.phone}</a></dd></div>
+              <div><dt>FAX</dt><dd>{c.fax}</dd></div>
               <div><dt>E-MAIL</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>
               <div><dt>대표자</dt><dd>{c.representative || '정종혁'}</dd><dt>사업자등록번호</dt><dd>{c.bizNumber}</dd></div>
             </dl>
@@ -36,7 +37,6 @@ export default function Footer() {
           <div className="ft__bottom">
             <span>{content.footer.copyright}</span>
             <span className="ft__right">
-              <Link to="/admin" className="ft__admin">관리자</Link>
               <button type="button" className="ft__top-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="맨 위로"><ArrowDown /> TOP</button>
             </span>
           </div>

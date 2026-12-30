@@ -166,7 +166,7 @@ export default function Home() {
             </ol>
             <dl className="nx__regions">
               {groupHubs(c.network.hubs).map(([g, list]) => (
-                <div key={g}><dt>{g}</dt><dd>{list.map(h => h.name).join(' · ')}</dd></div>
+                <div key={g}><dt>{g}</dt><dd>{list.map(h => h.name).join('·')}</dd></div>
               ))}
             </dl>
           </div>
@@ -215,7 +215,7 @@ export default function Home() {
             <p>{c.home?.contactLead || '물동량과 배송 권역을 알려 주시면 담당자가 차량 편성과 견적을 안내해 드립니다.'}</p>
             <a className="hn__tel" href={`tel:${co.phone}`}>{co.phone}</a>
             <dl>
-              <div><dt>에스원퀵 접수</dt><dd><a href={`tel:${co.quickPhone}`}>{co.quickPhone}</a></dd></div>
+              <div><dt>차주 문의·에스원퀵 접수</dt><dd><a href={`tel:${co.quickPhone}`}>{co.quickPhone}</a></dd></div>
               <div><dt>이메일</dt><dd><a href={`mailto:${co.email}`}>{co.email}</a></dd></div>
               <div><dt>상담 시간</dt><dd>평일 09:00 – 18:00</dd></div>
             </dl>

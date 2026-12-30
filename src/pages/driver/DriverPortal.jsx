@@ -45,37 +45,23 @@ function Pager({ page, pages, onGo }) {
 /* ───────── 로그인 (/driver) ───────── */
 export function DriverLogin() {
   const c = useDriverApi(); const co = c.company; const r = c.recruitment
-  const nav = useNavigate(); const loc = useLocation()
-  const [f, setF] = useState({ vehicleNo: '', password: '', remember: false })
-  const [msg, setMsg] = useState(''); const [busy, setBusy] = useState(false)
   useEffect(() => { document.title = '차주정보 | 삼원종합물류㈜' }, [])
-  if (api.getSession()) return <Navigate to={loc.state?.from || '/driver/statements'} replace />
-  const submit = async (e) => {
-    e.preventDefault(); setMsg(''); setBusy(true)
-    try { await api.login(f.vehicleNo, f.password, f.remember); nav(loc.state?.from || '/driver/statements', { replace: true }) }
-    catch (err) { setMsg(err.message) } finally { setBusy(false) }
-  }
+  const legacy = co.driverLegacyUrl || 'https://www.3won.kr/carlist/index1.asp'
   return (
     <section className="dp-login">
       <div className="dp-login__bg"><img src={asset('img/hero_3.jpg')} alt="" /></div>
       <div className="wrap dp-login__in">
         <div className="dp-login__intro" data-reveal="">
           <h1>삼원종합물류<br />차주정보</h1>
-          <p>월별 운송료내역서 조회·출력, 보험·할부·공과금 확인, 차주 공지와 구인 정보를 한곳에서 확인하는 차주 전용 공간입니다.</p>
-          <ul className="dp-login__feat">{MENUS.map(m => <li key={m.to}><Ic d={m.d} /><b>{m.label}</b></li>)}</ul>
+          <p>월별 운송료내역서와 보험·할부·공과금 내역은 기존 차주정보 조회에서 차량번호와 비밀번호로 확인하실 수 있습니다.</p>
           <ul className="check-list dp-login__benefit">{(r.driverBenefits || []).slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul>
         </div>
-        <form className="dp-card dp-login__form" onSubmit={submit} data-reveal="">
-          <h2>로그인</h2>
-          {api.isDemo() && <div className="dp-demo">연동 전 <b>예시 화면</b>입니다. 차량번호를 입력하고 비밀번호 <b>1234</b>로 로그인하면 예시 데이터를 볼 수 있습니다.</div>}
-          <label>차량번호<input required value={f.vehicleNo} onChange={e => setF({ ...f, vehicleNo: e.target.value })} placeholder="차량번호 전체 입력 (예: 경기12바3456)" autoComplete="username" /></label>
-          <label>비밀번호<input required type="password" value={f.password} onChange={e => setF({ ...f, password: e.target.value })} placeholder="비밀번호 입력" autoComplete="current-password" /></label>
-          <label className="dp-check"><input type="checkbox" checked={f.remember} onChange={e => setF({ ...f, remember: e.target.checked })} /> 기억하기</label>
-          {msg && <div className="notice dp-err">{msg}</div>}
-          <button className="btn btn--primary dp-btn" type="submit" disabled={busy}>{busy ? '확인 중…' : '로그인'} <ArrowRight /></button>
-          <p className="small muted">비밀번호 분실·계정 문의: <a href={`tel:${co.phone}`}>{co.phone}</a> (관리팀)</p>
-          {co.driverLegacyUrl && <a className="dp-legacy" href={co.driverLegacyUrl}>기존 차주정보 사이트로 이동 →</a>}
-        </form>
+        <div className="dp-card dp-login__form" data-reveal="">
+          <h2>운송료 조회</h2>
+          <p className="small muted">기존 조회 화면으로 이동합니다. 차량번호와 비밀번호는 그 화면에서 입력해 주세요.</p>
+          <a className="btn btn--primary dp-btn" href={legacy} target="_blank" rel="noreferrer">운송료 조회하기 <ArrowRight /></a>
+          <p className="small muted">조회 문의 <a href="tel:1600-3173">1600-3173</a>·화주·일반 문의 <a href={`tel:${co.phone}`}>{co.phone}</a></p>
+        </div>
       </div>
     </section>
   )
@@ -123,7 +109,7 @@ export function DailyCheck({ compact, onDone }) {
   return (
     <div className={`dp-dc ${compact ? 'is-compact' : ''}`}>
       <div className="dp-dc__head">
-        <div><span className="dp-dc__tag">법정 의무 · 매일</span><h3>{dateLabel} 운행 전 일상점검</h3><p>{g.checklistLaw}</p></div>
+        <div><span className="dp-dc__tag">법정 의무·매일</span><h3>{dateLabel} 운행 전 일상점검</h3><p>{g.checklistLaw}</p></div>
         <div className="dp-dc__prog"><b>{answered}</b> / {items.length}</div>
       </div>
       <ul className="dp-dc__list">
@@ -136,7 +122,7 @@ export function DailyCheck({ compact, onDone }) {
         ))}
       </ul>
       <div className="dp-dc__foot">
-        <p className="small muted">{api.isDemo() ? '연동 전에는 점검 결과가 이 기기에만 보관됩니다. 연동 후에는 점검 완료 즉시 회사로 전송되어 관리팀이 확인합니다.' : '점검 완료를 누르면 결과가 회사로 전송되어 관리팀이 확인합니다.'} 불량 항목은 조치 후 운행하십시오.</p>
+        <p className="small muted">{api.isDemo() ? '점검 결과는 이 기기에 보관됩니다.' : '점검 완료를 누르면 결과가 회사로 전송되어 관리팀이 확인합니다.'} 불량 항목은 조치 후 운행하십시오.</p>
         <button type="button" className="btn btn--primary btn--sm" onClick={finish}>점검 완료</button>
       </div>
     </div>
@@ -232,12 +218,12 @@ export function DriverShell() {
     <div className="dp">
       <div className="dp-top">
         <div className="wrap dp-top__in">
-          <div className="dp-top__who"><span className="dp-top__avatar" aria-hidden="true"><Truck /></span><div><b>{d.name} 기사님</b><span>{d.vehicleNo}{d.tonnage ? ` · ${d.tonnage}` : ''}</span></div></div>
+          <div className="dp-top__who"><span className="dp-top__avatar" aria-hidden="true"><Truck /></span><div><b>{d.name} 기사님</b><span>{d.vehicleNo}{d.tonnage ? `·${d.tonnage}` : ''}</span></div></div>
           <nav className="dp-tabs" aria-label="차주정보 메뉴">{MENUS.map(m => <NavLink key={m.to} to={m.to}><Ic d={m.d} /><span>{m.label}</span></NavLink>)}</nav>
           <div className="dp-top__act"><a href={`tel:${c.company.phone}`} className="dp-top__tel"><Phone /> {c.company.phone}</a><button type="button" onClick={out}>로그아웃</button></div>
         </div>
       </div>
-      {api.isDemo() && <div className="dp-demo dp-demo--bar">연동 전 예시 데이터입니다. 실제 운송료·공제 내역과 다릅니다.</div>}
+      {api.isDemo() && <div className="dp-demo dp-demo--bar">운송료 조회는 기존 차주정보 화면을 이용해 주세요.</div>}
       {!isInvoice && <ThanksBar name={d.name} msgs={c.driverGuide?.thanks} />}
       {!isInvoice && <OverduePopup company={c.company} />}
       <div className={`wrap dp-body ${isInvoice ? '' : 'dp-body--side'}`}>
@@ -274,7 +260,7 @@ export function Statements() {
       <State st={st}>{d && (<>
         {d.page === 1 && d.items[0] && (
           <div className="dp-hl">
-            <div className="dp-hl__main"><span>최근 운송료 · {ymFull(d.items[0].month)}분</span><b>{won(d.items[0].net)}</b><em>{d.items[0].paidAt ? `지급일 ${fmtDate(d.items[0].paidAt)}` : '지급 예정'} · {d.items[0].client}</em><Link className="dp-hl__btn" to={`/driver/statements/${d.items[0].month}`}>내역서 보기 <ArrowRight /></Link></div>
+            <div className="dp-hl__main"><span>최근 운송료·{ymFull(d.items[0].month)}분</span><b>{won(d.items[0].net)}</b><em>{d.items[0].paidAt ? `지급일 ${fmtDate(d.items[0].paidAt)}` : '지급 예정'}·{d.items[0].client}</em><Link className="dp-hl__btn" to={`/driver/statements/${d.items[0].month}`}>내역서 보기 <ArrowRight /></Link></div>
             <div className="dp-hl__sub"><div><span>운송료계</span><b>{won(d.items[0].fare)}</b></div><div><span>부가세</span><b>{won(d.items[0].vat)}</b></div><div><span>공제계</span><b className="dp-minus">- {won(d.items[0].deductions)}</b></div></div>
           </div>
         )}
@@ -319,7 +305,7 @@ export function StatementDetail() {
         <div className="dp-sheet-tools">
           <button type="button" className="dp-print" onClick={() => nav('/driver/statements')}>리스트</button>
           {d.taxInvoice?.type !== 'electronic' && <Link className="dp-print" to={`/driver/statements/${month}/invoice`}>수기세금계산서 출력</Link>}
-          <button type="button" className="dp-print dp-print--main" onClick={() => window.print()}>프린트 · PDF</button>
+          <button type="button" className="dp-print dp-print--main" onClick={() => window.print()}>프린트·PDF</button>
         </div>
         <article className="dp-sheet">
           <h1 className="dp-sheet__title">{ymFull(d.month)} 운송비 내역서</h1>
@@ -328,8 +314,8 @@ export function StatementDetail() {
               <tr><th rowSpan="5" className="dp-sheet__rowhead">차량보험료<br />회차확인<br />/<br />공제항목<br />확인철저</th><td><b>대표자명 :</b> {d.driver.name} 님</td><td><b>운송료 월 :</b> {ymFull(d.month)} 운송료{d.paidAt ? ` (지급일 ${fmtDate(d.paidAt)})` : ' (지급 예정)'}</td></tr>
               <tr><td><b>차량번호 :</b> {d.driver.vehicleNo}</td><td><b>사업자번호 :</b> {d.driver.bizNo}</td></tr>
               <tr><td><b>은 행 명 :</b> {d.driver.bank}</td><td><b>계좌번호 :</b> {d.driver.account}</td></tr>
-              <tr><td><b>근무업체 :</b> {client.name}</td><td><b>거래처 담당 :</b> {mgr.manager || '-'}{mgr.phone && <> · <a href={`tel:${mgr.phone}`}>{mgr.phone}</a></>}</td></tr>
-              <tr><td colSpan="2" className="dp-sheet__check">▶ 차량번호 · 사업자등록번호 · 계좌번호 확인 철저 / 세금계산서는 아래 「발행 대상」 사업자번호로 발행</td></tr>
+              <tr><td><b>근무업체 :</b> {client.name}</td><td><b>거래처 담당 :</b> {mgr.manager || '-'}{mgr.phone && <>·<a href={`tel:${mgr.phone}`}>{mgr.phone}</a></>}</td></tr>
+              <tr><td colSpan="2" className="dp-sheet__check">▶ 차량번호·사업자등록번호·계좌번호 확인 철저 / 세금계산서는 아래 「발행 대상」 사업자번호로 발행</td></tr>
             </tbody>
           </table>
           {d.notice && <p className="dp-sheet__notice">{d.notice}</p>}
@@ -361,9 +347,9 @@ export function StatementDetail() {
           </tbody></table>
 
           <div className="dp-sheet__fines">
-            <div className="dp-sheet__fines-h">* 지출내역 상세 (지입료 · 보험료 · 공과금 등)</div>
+            <div className="dp-sheet__fines-h">* 지출내역 상세 (지입료·보험료·공과금 등)</div>
             <table className="dp-table dp-table--grid dp-table--compact">
-              <thead><tr><th>구분</th><th>항목</th><th>기간 · 회차</th><th className="num">금액</th><th>비고</th></tr></thead>
+              <thead><tr><th>구분</th><th>항목</th><th>기간·회차</th><th className="num">금액</th><th>비고</th></tr></thead>
               <tbody>{(d.expenses || []).length === 0 ? <tr><td colSpan="5" className="dp-empty">내역이 없습니다</td></tr> : d.expenses.map((x, i) => <tr key={i}><td data-l="구분"><span className="dp-cat">{x.category}</span></td><td data-l="항목">{x.title}</td><td data-l="기간">{x.period || ''}</td><td data-l="금액" className="num">{num(x.amount)}</td><td data-l="비고" className="muted">{x.note || ''}</td></tr>)}</tbody>
               {(d.expenses || []).length > 0 && <tfoot><tr><td colSpan="3">지출 합계</td><td className="num">{num(d.expenses.reduce((s, x) => s + (x.amount || 0), 0))}</td><td /></tr></tfoot>}
             </table>
@@ -417,7 +403,7 @@ export function ManualInvoice() {
         <div className="dp-sheet-tools dp-sheet-tools--left">
           <button type="button" className="dp-print" onClick={() => nav(`/driver/statements/${month}`)}>← 내역서로</button>
           <label className="iv__date">작성일자 <input type="date" value={issueDate} onChange={e => setIssueDate(e.target.value)} /></label>
-          <button type="button" className="dp-print dp-print--main" onClick={() => window.print()}>프린트 · PDF</button>
+          <button type="button" className="dp-print dp-print--main" onClick={() => window.print()}>프린트·PDF</button>
         </div>
         <div className="dp-demo">수기세금계산서 양식입니다. 출력 후 공급자(기사님) 서명·날인하여 회사에 제출하십시오. 전자세금계산서 의무 발행 대상자는 홈택스에서 전자 발행하셔야 합니다. 공급받는 자 정보가 비어 있거나 다르면 관리팀(02-598-3001)에 확인 후 사용하십시오.</div>
         <div className="iv-sheet">{copy('공급받는자 보관용')}<div className="iv__cut">— — — — — — — — — — — — — — — 절취선 — — — — — — — — — — — — — — —</div>{copy('공급자 보관용')}</div>
@@ -433,7 +419,7 @@ export function Insurance() {
   const w = (v) => (v == null || v === '' ? '' : `${num(v)} 원`)
   return (
     <section className="dp-sec">
-      <header className="dp-head"><div><h1>보험 / 할부 / 공과금</h1></div><button type="button" className="dp-print" onClick={() => window.print()}>인쇄 · PDF 저장</button></header>
+      <header className="dp-head"><div><h1>보험 / 할부 / 공과금</h1></div><button type="button" className="dp-print" onClick={() => window.print()}>인쇄·PDF 저장</button></header>
       <State st={st}>{d && (<>
         {(d.accidentContacts || []).length > 0 && (
           <div className="dp-acc"><b>🚨 사고 접수</b>{d.accidentContacts.map((x, i) => <a key={i} href={`tel:${x.value}`}><span>{x.label}</span><strong>{x.value}</strong></a>)}</div>
@@ -448,7 +434,7 @@ export function Insurance() {
           <div className="dp-ins__box">
             <h3>종합보험 납부일정</h3>
             {(d.schedule || []).length > 0 && (() => { const t = d.schedule.length, pd = d.schedule.filter(r => r.paid).length; return (
-              <div className="dp-prog"><div className="dp-prog__bar"><i style={{ width: `${Math.round(pd / t * 100)}%` }} /></div><span>{pd} / {t}회 납부 완료 · 잔여 {num(d.schedule.filter(r => !r.paid).reduce((s, r) => s + (r.amount || 0), 0))}원</span></div>) })()}
+              <div className="dp-prog"><div className="dp-prog__bar"><i style={{ width: `${Math.round(pd / t * 100)}%` }} /></div><span>{pd} / {t}회 납부 완료·잔여 {num(d.schedule.filter(r => !r.paid).reduce((s, r) => s + (r.amount || 0), 0))}원</span></div>) })()}
             <table className="dp-table dp-table--grid dp-table--compact">
               <thead><tr><th>순번</th><th>납부일자</th><th className="num">금액</th><th>납부</th><th>비고 (공제 월)</th></tr></thead>
               <tbody>{(d.schedule || []).map(r => <tr key={r.no}><td data-l="순번" className="num">{r.no}</td><td data-l="납부일자">{fmtDate(r.date)}</td><td data-l="금액" className="num">{num(r.amount)}</td><td data-l="납부" className="dp-star">{r.paid ? '★' : ''}</td><td data-l="비고">{r.deductedMonth ? `${ymLabel(r.deductedMonth)} 운송료에서 공제` : (r.note || (r.paid ? '' : '예정'))}</td></tr>)}</tbody>
@@ -514,7 +500,7 @@ export function Post() {
     <section className="dp-sec">
       <State st={st}>{p && (
         <article className="dp-post">
-          <header><span className={`dp-cat dp-cat--${p.category === '차주구인' ? 'job' : p.category === '공지' ? 'notice' : 'doc'}`}>{p.category}</span><h1>{p.title}</h1><p>{p.author} · {fmtDate(p.date)} · 조회 {p.views ?? 0}</p></header>
+          <header><span className={`dp-cat dp-cat--${p.category === '차주구인' ? 'job' : p.category === '공지' ? 'notice' : 'doc'}`}>{p.category}</span><h1>{p.title}</h1><p>{p.author}·{fmtDate(p.date)}·조회 {p.views ?? 0}</p></header>
           <div className="dp-post__body">{String(p.body || '').split('\n').map((l, i) => <p key={i}>{l || ' '}</p>)}</div>
           {p.attachments?.length > 0 && <ul className="dp-post__files">{p.attachments.map((a, i) => <li key={i}><a href={a.url} target="_blank" rel="noreferrer">💾 {a.name}</a></li>)}</ul>}
           <footer><Link to="/driver/board" className="btn btn--ghost">목록으로</Link>{p.category === '차주구인' && <a className="btn btn--primary" href="tel:02-598-3001"><Phone /> 배차팀 문의</a>}</footer>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// 네이버 지도 (NAVER Cloud Platform Maps · Dynamic Map + Geocoding)
+// 네이버 지도 (NAVER Cloud Platform Maps·Dynamic Map + Geocoding)
 // - 관리자 화면의 '네이버 지도 Client ID'(company.naverMapClientId)가 있을 때만 지도를 불러옴
 // - 키가 없거나 인증에 실패하면 주소와 '네이버 지도에서 보기' 버튼으로 대체
 let loader = null

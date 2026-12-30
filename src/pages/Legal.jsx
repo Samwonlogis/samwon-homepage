@@ -26,7 +26,7 @@ const Block = ({ s, cpo }) => (
 
 export function Privacy() {
   const { content: c } = useContent(); const d = PRIVACY
-  return (<><PageHead label="PRIVACY POLICY" title="개인정보처리방침" desc={`시행일 ${d.effective.replace(/-/g, '.')} · 버전 ${d.version}`} crumb={['개인정보처리방침']} />
+  return (<><PageHead label="PRIVACY POLICY" title="개인정보처리방침" desc={`시행일 ${d.effective.replace(/-/g, '.')}·버전 ${d.version}`} crumb={['개인정보처리방침']} />
     <section className="section"><div className="wrap lg">
       <nav className="lg-toc" aria-label="목차">{d.sections.filter(s => s.h.startsWith('제')).map(s => <a key={s.h} href={'#' + s.h.replace(/\s/g, '')}>{s.h.replace(/\s*\(.*\)/, '')}</a>)}</nav>
       <div className="lg-body">
@@ -38,13 +38,13 @@ export function Privacy() {
           </section>
         )}
         {d.sections.map((s, i) => <Block key={i} s={{ ...s, p: (s.p || []).map(x => x.replace('삼원종합물류㈜', c.company.name || '삼원종합물류㈜')) }} cpo={d.cpo} />)}
-        <p className="lg-foot">본 방침에 대한 문의: {d.cpo.dept} {d.cpo.phone} · {d.cpo.email}</p>
+        <p className="lg-foot">본 방침에 대한 문의: {d.cpo.dept} {d.cpo.phone}·{d.cpo.email}</p>
       </div>
     </div></section></>)
 }
 export function Terms() {
   const d = TERMS
-  return (<><PageHead label="TERMS OF SERVICE" title="이용약관" desc={`시행일 ${d.effective.replace(/-/g, '.')} · 버전 ${d.version}`} crumb={['이용약관']} />
+  return (<><PageHead label="TERMS OF SERVICE" title="이용약관" desc={`시행일 ${d.effective.replace(/-/g, '.')}·버전 ${d.version}`} crumb={['이용약관']} />
     <section className="section"><div className="wrap lg">
       <nav className="lg-toc" aria-label="목차">{d.articles.filter(s => s.h.startsWith('제')).map(s => <a key={s.h} href={'#' + s.h.replace(/\s/g, '')}>{s.h.replace(/\s*\(.*\)/, '')}</a>)}</nav>
       <div className="lg-body">{d.articles.map((s, i) => <Block key={i} s={s} />)}</div>

@@ -494,3 +494,9 @@ a.ct__kakao:hover b { text-decoration: underline; text-underline-offset: 3px; }/
 input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
 /* 예시 안내: 카드 안의 카드 대신 평면 안내문(브랜드 색) */
 .dp-demo { border: 0; border-radius: 0; background: var(--blue-50); color: var(--ink-2); }
+
+/* 로고 한글 병기 */
+.header__logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.header__logo-name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; color: inherit; white-space: nowrap; }
+.ft__brand { display: inline-flex; align-items: center; gap: 10px; }
+.ft__brand b { color: #fff; font-size: 16px; letter-spacing: -.02em; }

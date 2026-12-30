@@ -14,7 +14,7 @@ export default function Partnership() {
   const submit = (e) => {
     e.preventDefault()
     const body = `담당자: ${f.name}\n연락처: ${f.phone}\n이메일: ${f.email}\n회사명: ${f.company}\n문의 분야: ${f.service}\n\n상세 내용:\n${f.msg}`
-    window.location.href = `mailto:${co.email}?subject=${encodeURIComponent(`[홈페이지 제휴문의] ${f.company || f.name}`)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:admin@3won.kr?subject=${encodeURIComponent(`[홈페이지 제휴문의] ${f.company || f.name}`)}&body=${encodeURIComponent(body)}`
   }
   return (
     <>
@@ -41,7 +41,7 @@ export default function Partnership() {
               <li><span className="card__icon"><Phone /></span><div><b>대표 전화</b><p className="big"><a href={`tel:${co.phone}`}>{co.phone}</a></p></div></li>
               <li><span className="card__icon"><Mail /></span><div><b>이메일</b><p className="t-blue"><a href={`mailto:${co.email}`}>{co.email}</a></p></div></li>
             </ul>
-            <p className="small muted">평일 09:00~18:00 · 접수 후 영업일 기준 1일 이내 담당자가 연락드립니다.</p>
+            <p className="small muted">평일 09:00~18:00·접수 후 영업일 기준 1일 이내 담당자가 연락드립니다.</p>
           </div>
           <form className="form" onSubmit={submit} data-reveal="" style={{ transitionDelay: '.1s' }}>
             <h3 className="h-sub">온라인 제휴 문의 신청</h3>
@@ -54,7 +54,7 @@ export default function Partnership() {
               <label>회사명<input value={f.company} onChange={on('company')} placeholder="회사명을 입력하십시오" /></label>
             </div>
             <label>문의 분야 *<select value={f.service} onChange={on('service')}>
-              {['기업물류', '유통물류', '주선 · 에스원퀵 서비스', '창고운영', '물류컨설팅', '기타 제휴 문의'].map(x => <option key={x}>{x}</option>)}
+              {['기업물류', '유통물류', '주선·에스원퀵 서비스', '창고운영', '물류컨설팅', '기타 제휴 문의'].map(x => <option key={x}>{x}</option>)}
             </select></label>
             <label>상세 내용 *<textarea rows="6" required value={f.msg} onChange={on('msg')} placeholder="문의하실 구체적인 물동량, 주기, 보관 요건 등을 남겨주십시오." /></label>
             <div className="consent">
