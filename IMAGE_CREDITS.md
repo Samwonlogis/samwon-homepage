@@ -2,7 +2,7 @@
 
 | 구분 | 파일 | 출처 | 이용 근거 |
 |---|---|---|---|
-| 메인 영상 | public/video/hero.mp4, poster.jpg | Google Gemini(Veo) 생성 영상 | Google 생성형 AI 약관상 생성물 소유권 미주장, 상업적 이용 가능 |
+| 메인 영상 | public/video/hero.mp4, poster.jpg | (2026-12-31 Pexels 실사 영상으로 교체 — 하단 표 참고) | Google 생성형 AI 약관상 생성물 소유권 미주장, 상업적 이용 가능 |
 | 배너·사업영역·차종·현장 사진 | public/img/*.jpg, img/vehicles/*, img/fleet/* | Canva AI(Magic Media) 생성 이미지 | Canva 약관상 생성물 상업적 이용 가능, 실존 인물·상표 미포함 프롬프트로 생성 |
 | 주요 취급 품목 | public/img/cargo/* | Unsplash 사진(작가·URL: img/cargo/CREDITS.txt) | Unsplash License — 상업적 이용·수정 무료, 출처 표기 의무 없음(Unsplash+ 미사용) |
 | 회사 로고 | public/samwon_logo.svg, favicon.svg | 삼원종합물류 자사 CI | 자사 소유 |
@@ -38,3 +38,24 @@
 
 - 원본을 내려받아 화면 비율에 맞게 잘라 사용(1920×1080, 1920×680, 1680×944, 1440×1080).
 - 유지: 차량 사진(hero_1·hero_3·cta·banner_company·biz_corporate·biz_brokerage·fleet/*·vehicles/*), 메인 영상.
+
+## 2026-12-31 AI 생성 이미지·영상 → 실사 교체 (대표 지시: 무료 실사 사진으로 교체)
+- 기준: Unsplash License / Pexels License(상업적 이용·수정 무료, 출처 표기 의무 없음). Unsplash+ 미사용.
+- 타사 상표·로고·식별 가능한 얼굴은 제외하거나 지움(트레일러·지게차·냉동기 상표 문자, 차량 뒷면 문구는 보정으로 삭제, 1톤 운전자 얼굴은 흐림 처리).
+- 원본을 내려받아 화면 비율에 맞게 자르고 압축함.
+
+| 파일 | 내용 | 작가 | 원본 페이지 | 보정 |
+|---|---|---|---|---|
+| video/hero.mp4, hero_m.mp4, poster.jpg | 산과 들 사이 고속도로 항공 영상 | Kelly (Pexels) | https://www.pexels.com/video/a-highway-built-across-hills-and-valleys-4609535/ | 1920×1080·960×540 재압축, 무음 |
+| img/hero_1.jpg | 고속 주행 중인 흰색 대형 트럭 | Artem Balashevsky | https://unsplash.com/photos/ZhNYKwjRMh4 | 없음 |
+| img/hero_3.jpg | 주차장에 늘어선 트레일러 항공 사진 | Marcin Jozwiak | https://unsplash.com/photos/kGoPcmpPT7c | 없음 |
+| img/cta.jpg | 산길 고속도로를 달리는 트럭 두 대 | Bhargav Panchal | https://unsplash.com/photos/P0bVatS8Jdw | 트레일러 뒷면 문구 삭제 |
+| img/banner_company.jpg | 고속도로 항공 사진 | Bernd Dittrich | https://unsplash.com/photos/lZZ_yiDelrA | 없음 |
+| img/biz_corporate.jpg | 물류센터 도크에 접안한 트레일러 | Tom Jackson | https://unsplash.com/photos/fP4OG67TVes | 트레일러 제조사·렌털사 상표 삭제 |
+| img/biz_brokerage.jpg | 배달 스쿠터 주행 | Nurulloh A.A | https://unsplash.com/photos/4_Ha_neGOEY | 없음 |
+| img/fleet/1t.jpg | 도로 위 소형 탑차 | Bruna Santos | https://unsplash.com/photos/22zfQm4GMQI | 일본어 표지판 제외 자르기, 운전자 얼굴 흐림 |
+| img/fleet/cargo.jpg | 지게차 컨테이너 상차 | Solømen | https://unsplash.com/photos/tw_2KG48-vg | 지게차 상표 문자 삭제 |
+| img/fleet/container.jpg | 항만 컨테이너 야드 | Tobias A. Müller | https://unsplash.com/photos/fusq9KwkSF4 | 선박 선사명 제외 자르기 |
+| img/fleet/reefer.jpg | 냉장 트레일러 대기 | Tom Jackson | https://unsplash.com/photos/QUlrLU1tjV8 | 냉동기 상표·차량 문구 삭제 |
+
+- 유지(이번 교체 제외): 차종 안내 이미지(img/vehicles/*, 흰 배경 카탈로그형), 2026-12-03 교체 실사 4장.

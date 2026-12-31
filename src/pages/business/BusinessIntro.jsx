@@ -8,10 +8,10 @@ import { ArrowRight } from '../../components/Icons'
 
 // 사업영역 배너 — 삼원이 운영하는 차종이 각기 다른 현장에서 달리고·싣고·내리는 장면
 const FLEET_SCENES = [
-  { src: 'img/fleet/container.jpg', tag: '트레일러·컨테이너', cap: '항만 컨테이너 운송' },
-  { src: 'img/biz_corporate.jpg', tag: '윙바디', cap: '물류센터 파렛트 상차' },
-  { src: 'img/fleet/cargo.jpg', tag: '카고', cap: '제조 공장 원자재 상차' },
-  { src: 'img/fleet/reefer.jpg', tag: '냉장·냉동 탑차', cap: '새벽 점포 신선식품 하차' },
+  { src: 'img/fleet/container.jpg', tag: '트레일러·컨테이너', cap: '항만 컨테이너 야드 연계 운송' },
+  { src: 'img/biz_corporate.jpg', tag: '트레일러', cap: '물류센터 도크 접안 상차' },
+  { src: 'img/fleet/cargo.jpg', tag: '컨테이너 상차', cap: '공장 출하 화물 지게차 상차' },
+  { src: 'img/fleet/reefer.jpg', tag: '냉장·냉동', cap: '온도 관리 트레일러 운영' },
   { src: 'img/biz_distribution.jpg', tag: '물류센터 도크', cap: '점포·센터 납품 상하차' },
   { src: 'img/fleet/1t.jpg', tag: '1톤 탑차', cap: '도심 골목 배송' },
   { src: 'img/biz_brokerage.jpg', tag: '퀵·소형 화물', cap: '실시간 배차 긴급 운송' },
