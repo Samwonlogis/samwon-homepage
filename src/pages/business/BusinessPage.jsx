@@ -80,7 +80,7 @@ export default function BusinessPage({ id: fixedId }) {
           <div className="strengths strengths--rich">
             {p.strengths.map((s, i) => (
               <div className="strength" key={i} data-reveal="" style={{ transitionDelay: `${i * .06}s` }}>
-                <div className="strength__top"><div className="strength__n">{String(i + 1).padStart(2, '0')}</div><h3>{s.title}</h3></div>
+                <div className="strength__top"><h3>{s.title}</h3></div>
                 <p>{s.desc}</p>
                 {s.points?.length > 0 && <ul className="strength__pts">{s.points.map((pt, k) => <li key={k}><Check />{pt}</li>)}</ul>}
               </div>

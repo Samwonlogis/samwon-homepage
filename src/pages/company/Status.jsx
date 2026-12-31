@@ -18,7 +18,7 @@ export default function Status() {
           <div className="fleetx" data-reveal="">
             <div className="fleetx__main">
               <span>운영 차량</span>
-              <strong>{f.total || '1,000'}<small>대 이상</small></strong>
+              <strong>{f.total || '1,250'}<small>대+</small></strong>
             </div>
             <div className="fleetx__side">
               <p>{f.totalDesc}</p>

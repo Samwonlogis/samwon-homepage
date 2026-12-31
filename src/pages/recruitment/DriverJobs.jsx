@@ -75,6 +75,7 @@ export default function DriverJobs() {
             <div className="jobs__tools">
               {staff && <div className="staff-chip"><b>{staff.name}</b>{staff.role === 'admin' && <span className="chip">관리자</span>}<button type="button" onClick={logout}>로그아웃</button></div>}
               {staff && <button type="button" className="btn btn--primary btn--sm" onClick={openAdd}>+ 새 공고 등록</button>}
+              {!staff && <button type="button" className="btn btn--primary btn--sm" onClick={() => setLoginOpen(true)}>직원 로그인 · 공고 등록</button>}
             </div>
           </div>
 
@@ -83,7 +84,7 @@ export default function DriverJobs() {
           </div>
 
           {postings && !postings.some(p => !p.sample) && (
-            <p className="jobs__sample-note">현재 게시 중인 모집 공고가 없습니다. 모집 중인 노선과 조건은 <b>차주 문의 <a href="tel:1600-3173">1600-3173</a></b>으로 확인해 주세요.</p>
+            <p className="jobs__sample-note">현재 게시 중인 모집 공고가 없습니다. 모집 중인 노선과 조건은 <b>차주 문의 <a href="tel:1600-3173">1600-3173</a></b>으로 확인해 주세요.<br /><span className="small muted">임직원께서는 위 「직원 로그인 · 공고 등록」 버튼으로 공고를 올리실 수 있으며, 실제 등록·관리는 관리자 화면(/admin, 회사 이메일 인증)에서 합니다.</span></p>
           )}
           <div className="jobs">
             {postings === null ? null : list.length === 0
@@ -152,7 +153,7 @@ export default function DriverJobs() {
           <form className="modal__box modal__box--sm" onSubmit={doLogin}>
             <div className="modal__head"><h3>직원 로그인</h3><button type="button" className="burger" onClick={() => setLoginOpen(false)} aria-label="닫기"><X /></button></div>
             <div className="modal__body form" style={{ border: 0, borderRadius: 0 }}>
-              <p className="small">차주구인 공고 등록⁠·수정은 삼원종합물류 임직원 전용 기능입니다.</p>
+              <p className="small">차주구인 공고 등록⁠·수정은 삼원종합물류 임직원 전용 기능입니다. 실제 공고 등록·관리는 관리자 화면(<a href="/admin">/admin</a>, 회사 이메일 인증)에서 합니다.</p>
               <label>아이디<input value={login.id} onChange={e => setLogin({ ...login, id: e.target.value })} autoComplete="username" /></label>
               <label>비밀번호<input type="password" value={login.password} onChange={e => setLogin({ ...login, password: e.target.value })} autoComplete="current-password" /></label>
               {loginErr && <p className="small" style={{ color: '#c0392b' }}>{loginErr}</p>}

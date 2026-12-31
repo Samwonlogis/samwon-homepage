@@ -28,7 +28,7 @@ export default function Header() {
       <header className={`header ${scrolled ? 'is-scrolled' : ''} ${mega ? 'is-mega' : ''} ${transparent ? 'is-home' : ''}`} onMouseLeave={() => setMega(false)}>
         <div className="mega-bg" aria-hidden="true" />
         <div className="wrap header__in">
-          <Link to="/" className="header__logo" aria-label="삼원종합물류 홈"><img src={asset('samwon_logo.svg')} alt="SAMWON" /><span className="header__logo-name">삼원종합물류</span></Link>
+          <Link to="/" className="header__logo" aria-label="삼원종합물류 홈"><img src={asset('samwon_logo.svg')} alt="SAMWON" /></Link>
           <nav className="nav" aria-label="주 메뉴" onMouseEnter={() => setMega(true)}>
             {NAV.map(g => (
               <div className="nav__item" key={g.label}>

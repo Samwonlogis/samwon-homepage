@@ -58,10 +58,9 @@ export default function NaverMap({ clientId, address, query, title, zoom = 16, l
     <div className={`nmap ${className}`} data-state={state}>
       <div ref={el} className="nmap__canvas" role="img" aria-label={`${title || ''} 지도`} />
       {state !== 'on' && (
-        <div className="nmap__fallback">
-          <b>{title}</b>
-          <span>{address}</span>
-          <a href={naverLink} target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        <div className="nmap__fallback nmap__fallback--embed">
+          <iframe title={`${title || ''} 지도`} src={`https://maps.google.com/maps?q=${encodeURIComponent(address || query || title || '')}&z=${zoom}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <a className="nmap__naver-btn" href={naverLink} target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
         </div>
       )}
     </div>

@@ -248,7 +248,7 @@ export const defaultContent = {
 
   fleet: {
     title: '차량 운용 현황',
-    total: '1,000',
+    total: '1,250',
     totalDesc: '간선 수송 · 권역 배송 · HACCP 콜드체인 · 특수화물 전 영역 즉시 투입 가능',
     lead: '산업별 특성에 맞는 전문 화물 차량을 전국 네트워크에서 상시 운용합니다. 기업물류와 유통물류 차량을 품목⁠·채널별로 전담 편성합니다.',
     groups: [

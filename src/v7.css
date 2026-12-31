@@ -475,7 +475,9 @@ a.ct__kakao:hover b { text-decoration: underline; text-underline-offset: 3px; }/
 .motion-btn:hover { border-color: var(--blue); color: var(--blue); }
 .clients__ctl { display: flex; justify-content: flex-end; margin: -24px auto 16px; }
 .clients.is-paused .marquee__track { animation-play-state: paused; }
-@media (max-width: 767px) { .clients__ctl { margin-top: -12px; }}
+.motion-btn--hero { position: absolute; z-index: 3; right: max(var(--gutter), calc((100vw - var(--w)) / 2 + var(--gutter))); bottom: 52px; background: var(--portal); border-color: rgba(255,255,255,.55); color: var(--white); }
+.motion-btn--hero:hover { border-color: var(--white); color: var(--white); background: var(--portal-hover); }
+@media (max-width: 767px) { .motion-btn--hero { bottom: auto; top: calc(var(--header-h) + 14px); right: var(--gutter); } .clients__ctl { margin-top: -12px; }}
 /* 고객사 로고 흐름: '동작 줄이기' 설정과 관계없이 움직임(정지 버튼 제공) *//* 대비 보강 */
 
 .ft__admin { color: rgba(255,255,255,.66); }
@@ -499,3 +501,12 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .ft__brand { display: inline-flex; align-items: center; gap: 10px; }
 .ft__brand b { color: #fff; font-size: 16px; letter-spacing: -.02em; }
 .header.is-home:not(.is-scrolled):not(.is-mega) .header__logo-name { color: #fff; }
+
+/* 핵심 역량: 로고 크게·중앙 정렬 */
+.lc li { text-align: center; }
+.lc__logo { height: 110px; margin: 8px auto 20px; display: flex; align-items: center; justify-content: center; }
+.lc__logo img { max-height: 100%; max-width: 85%; object-fit: contain; }
+/* 지도 임베드 */
+.nmap__fallback--embed { padding: 0; }
+.nmap__fallback--embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.nmap__fallback--embed .nmap__naver-btn { position: absolute; right: 12px; bottom: 12px; z-index: 2; margin: 0; }

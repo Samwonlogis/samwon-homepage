@@ -49,7 +49,6 @@ export default function Intro() {
           <div className="ceo">
             <div className="ceo__photo" data-reveal="">
               <div className="photo photo--portrait">{ceo.photo ? <img loading="lazy" decoding="async" src={asset(ceo.photo)} alt={`${ceo.name} ${ceo.title}`} /> : <img loading="lazy" decoding="async" src={asset('img/hero_3.jpg')} alt="삼원종합물류 운송 차량" />}</div>
-              <div className="ceo__tag"><b>{ceo.name}</b><span>{ceo.title}</span></div>
             </div>
             <div className="ceo__body" data-reveal="" style={{ transitionDelay: '.1s' }}>
               <h3 className="h-sub ceo__headline">{ceo.headline}</h3>
@@ -67,7 +66,6 @@ export default function Intro() {
           <ul className="lc">
             {(it.coreValues || []).map((v, i) => (
               <li key={i} data-reveal="" style={{ transitionDelay: `${i * .08}s` }}>
-                <span className="lc__no">{String(i + 1).padStart(2, '0')}</span>
                 {v.logo && <div className="lc__logo"><img loading="lazy" decoding="async" src={asset(v.logo)} alt="" /></div>}
                 <h3>{v.title}</h3><p>{v.desc}</p>
               </li>
