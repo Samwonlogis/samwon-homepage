@@ -35,7 +35,7 @@ export const defaultContent = {
     enTitle: 'Total Logistics\nPartner',
     eyebrow: 'Total Logistics Partner',
     title: '공급망의 시작부터 끝까지\n삼원이 설계하고, 삼원이 책임집니다',
-    subtitle: '기업 간선부터 점포 배송·창고 운영까지, 6개 법인을 한 창구로 운영합니다.',
+    subtitle: '안전하고 빠른 배송으로, 고객의 화물을 약속한 시간에 정확히 전합니다.',
     primaryCta: '물류 상담 신청',
     secondaryCta: '사업영역 보기',
     video: 'video/hero.mp4',
@@ -46,12 +46,7 @@ export const defaultContent = {
 
   // 메인 화면 — 히어로 하단 핵심 지표, 사업영역 머리말, 상담 안내 문구
   home: {
-    facts: [
-      { label: '설립', value: '1992년부터', unit: '' },
-      { label: '그룹 법인', value: '6개', unit: ' 법인' },
-      { label: '중앙 허브', value: '이천', unit: '' },
-      { label: '운송', value: '수도권 당일', unit: '' },
-    ],
+    facts: [],
     businessTitle: '화주의 공급망 전 구간을\n다섯 개 사업으로 맡습니다',
     businessLead: '공장 출하부터 고객 문 앞까지, 구간마다 전문 법인이 운영하고 삼원종합물류가 하나의 창구로 관리합니다.',
     contactLead: '물동량과 배송 권역을 알려 주시면 담당자가 차량 편성과 견적을 안내해 드립니다.',
