@@ -7,7 +7,7 @@
  *
  * role: 'admin'(공고 관리 + 전체 반영) / 'staff'(공고 등록·수정·삭제)
  */
-export const DEFAULT_STAFF = []
+export const DEFAULT_STAFF = [{ id: 'samwon', name: '직원', role: 'staff', active: true, passwordHash: '864fabffbc71760a749731a28f80de5d01e39e569b2e3ecd0c7776cfae825a98' }]
 
 /** 문자열을 SHA-256 해시(hex)로 변환 */
 export async function sha256Hex(text) {
